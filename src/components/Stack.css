@@ -1,0 +1,23 @@
+.stack-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.stack-group {
+  padding: 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.stack-group h3 {
+  font-size: 1.05rem;
+  margin-bottom: 0.75rem;
+}
+
+@media (min-width: 700px) {
+  .stack-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

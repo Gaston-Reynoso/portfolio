@@ -1,0 +1,150 @@
+/* Celular primero: una columna (texto, foto y tarjeta) */
+.hero {
+  position: relative;
+  isolation: isolate; /* mantiene la grilla y el halo detrás del contenido */
+  overflow: hidden; /* el halo no genera scroll horizontal */
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: calc(var(--nav-height) + 2rem) 0 3rem;
+}
+
+/* grilla de puntos que se desvanece hacia los bordes */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-image: radial-gradient(var(--border) 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
+  /* en una máscara solo cuenta la transparencia, no el color */
+  mask-image: radial-gradient(ellipse at center, var(--text) 30%, transparent 75%);
+}
+
+.hero-content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3rem;
+  text-align: center;
+}
+
+.hero-text {
+  max-width: 100%;
+}
+
+.hero-greeting {
+  font-family: var(--font-mono);
+  color: var(--blue);
+  font-weight: 500;
+}
+
+.hero h1 {
+  font-size: clamp(2.4rem, 5.5vw, 3.5rem);
+  line-height: 1.1;
+  margin: 0.25rem 0 0.5rem;
+}
+
+/* subrayado amarillo: solo decoración */
+.hero-highlight {
+  background: linear-gradient(var(--sun), var(--sun)) left bottom / 100% 0.12em no-repeat;
+}
+
+.hero-description {
+  max-width: 460px;
+  color: var(--text-muted);
+  margin: 0 auto 2rem;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.hero-visual {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.hero-portrait {
+  position: relative;
+}
+
+/* halo de sol detrás de la foto */
+.hero-portrait::before {
+  content: "";
+  position: absolute;
+  inset: -35%;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--accent) 45%, var(--sun) 65%, transparent);
+  opacity: var(--halo-opacity);
+}
+
+.hero-photo {
+  display: block;
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid var(--accent);
+  background: var(--surface);
+}
+
+/* hasta que no se va el loader, las animaciones del Hero esperan */
+.hero:not(.is-live) *,
+.hero:not(.is-live) *::after {
+  animation-play-state: paused;
+}
+
+/* Pantallas grandes: texto a la izquierda; foto con la tarjeta encima a la derecha */
+@media (min-width: 960px) {
+  .hero-content {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 2.5rem;
+    text-align: left;
+  }
+
+  .hero-text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .hero-description {
+    margin-left: 0;
+  }
+
+  .hero-buttons {
+    justify-content: flex-start;
+  }
+
+  .hero-visual {
+    flex: 0 0 400px;
+    gap: 0;
+  }
+
+  .hero-portrait {
+    align-self: flex-end;
+  }
+
+  .hero-photo {
+    width: 280px;
+    height: 280px;
+  }
+
+  /* se monta sobre la parte de abajo de la foto, sin llegar a la cara */
+  .hero-visual .code-card {
+    position: relative;
+    align-self: flex-start;
+    margin-top: -56px;
+  }
+}

@@ -1,0 +1,190 @@
+/* Capa por encima de todo; la página se dibuja igual por debajo */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+  transition: opacity 0.4s ease;
+}
+
+.loader.is-closing {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/*
+  Bloqueo del scroll sin JavaScript: dura lo que exista la capa abierta,
+  así que no puede quedar trabado aunque algo falle.
+*/
+body:has(.loader:not(.is-closing)) {
+  overflow: hidden;
+}
+
+/* terminal y marca comparten el mismo lugar */
+.loader-stage {
+  display: grid;
+  place-items: center;
+}
+
+.loader-terminal,
+.loader-brand {
+  grid-area: 1 / 1;
+}
+
+.loader-terminal {
+  width: 24ch;
+  font-family: var(--font-mono);
+  font-size: clamp(0.95rem, 4vw, 1.15rem);
+}
+
+.loader-terminal p {
+  min-height: 1.8em; /* reserva el renglón para que nada salte al escribir */
+  line-height: 1.8;
+  white-space: nowrap;
+}
+
+.loader-cursor {
+  display: inline-block;
+  width: 0.6ch;
+  height: 1.1em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: var(--accent);
+  animation: loader-blink 0.6s steps(1) infinite;
+}
+
+.loader-brand {
+  text-align: center;
+}
+
+.loader-symbol {
+  position: relative;
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: clamp(3.5rem, 16vw, 5.5rem);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--accent);
+  opacity: 0;
+}
+
+.loader-dot {
+  position: absolute;
+  top: 0.15em;
+  right: -0.25em;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--sun);
+  opacity: 0;
+}
+
+.loader-name {
+  font-size: clamp(1.5rem, 6vw, 2rem);
+  font-weight: 700;
+  opacity: 0;
+}
+
+/* Secuencia: arranca cuando las fuentes están listas */
+.loader.is-running .loader-terminal,
+.loader.is-closing .loader-terminal {
+  animation: loader-out 0.2s ease 0.9s forwards;
+}
+
+.loader.is-running .loader-symbol,
+.loader.is-closing .loader-symbol {
+  animation: loader-settle 0.25s ease-out 1.05s forwards;
+}
+
+.loader.is-running .loader-dot,
+.loader.is-closing .loader-dot {
+  animation: loader-flash 0.4s ease-out 1.15s forwards;
+}
+
+.loader.is-running .loader-name,
+.loader.is-closing .loader-name {
+  animation: loader-rise 0.25s ease-out 1.2s forwards;
+}
+
+.loader-skip {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  padding: 0.4rem 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.loader-skip:hover {
+  border-color: var(--accent);
+}
+
+/* al cerrar, el foco vuelve al inicio de la página sin dibujar un anillo alrededor de todo */
+#root:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+@keyframes loader-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes loader-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* el símbolo entra un poco girado y se acomoda */
+@keyframes loader-settle {
+  from {
+    opacity: 0;
+    transform: scale(0.8) rotate(-8deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.06) rotate(2deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes loader-flash {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes loader-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

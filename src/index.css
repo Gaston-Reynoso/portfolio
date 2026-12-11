@@ -1,0 +1,196 @@
+/* Tema oscuro (por defecto) */
+:root {
+  --bg: #0f1626;
+  --surface: #172033;
+  --surface-raised: #1f2a42;
+  --border: #2a3650;
+  --text: #f6f1e9;
+  --text-muted: #a9b3c9;
+  --accent: #ff7a1a;
+  --on-accent: #0f1626;
+  --sun: #ffc83d;
+  --blue: #6c9bff;
+  --focus-halo: transparent; /* en oscuro el amarillo solo ya se ve bien */
+  --halo-opacity: 0.25;
+  --code-keyword: var(--accent);
+  --card-shadow: 0 16px 40px color-mix(in srgb, var(--on-accent) 55%, transparent);
+
+  --radius: 16px;
+  --max-width: 1000px;
+  --nav-height: 64px;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #fff8ee;
+  --surface: #ffffff;
+  --surface-raised: #ffebd0;
+  --border: #f0ddc2;
+  --text: #1b2a49;
+  --text-muted: #5b6785;
+  --accent: #ff7a1a;
+  --on-accent: #1b2a49;
+  --sun: #ffc83d;
+  --blue: #1f57d6;
+  --focus-halo: var(--text);
+  --halo-opacity: 0.35;
+  /* el naranja puro no se lee en texto chico sobre claro: se oscurece con --text */
+  --code-keyword: color-mix(in srgb, var(--accent) 55%, var(--text));
+  --card-shadow: 0 16px 40px color-mix(in srgb, var(--text) 14%, transparent);
+
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* para que la barra fija no tape el título al saltar a una sección */
+  scroll-padding-top: var(--nav-height);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+a {
+  color: var(--blue);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+:focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 2px;
+  /* halo oscuro alrededor del anillo: sin él, el amarillo casi no se ve en claro */
+  box-shadow: 0 0 0 7px var(--focus-halo);
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.section {
+  padding: 4rem 0;
+}
+
+.section-title {
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  margin-bottom: 2rem;
+}
+
+/* Botones: son globales porque los van a usar varias secciones */
+.btn {
+  display: inline-block;
+  padding: 0.7rem 1.4rem;
+  border-radius: var(--radius);
+  border: 2px solid var(--accent);
+  font-weight: 600;
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.btn-outline {
+  color: var(--text);
+}
+
+.btn-outline:hover {
+  background: var(--surface-raised);
+}
+
+/* Etiquetas de tecnologías: las usan Proyectos y Stack */
+.tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tags li {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-raised);
+  color: var(--blue);
+}
+
+/* Texto solo para lectores de pantalla */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Cursor naranja parpadeante: lo usan el título y la tarjeta de código */
+.cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 3px;
+  vertical-align: text-bottom;
+  background: var(--accent);
+  animation: cursor-blink 1s steps(1) infinite;
+}
+
+@keyframes cursor-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding: 5rem 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

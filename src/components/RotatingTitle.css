@@ -1,0 +1,28 @@
+.rotating-title {
+  font-size: clamp(1.2rem, 3vw, 1.5rem);
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+/* todas las frases ocupan la misma celda: manda la más ancha y nada salta */
+.rotating-title-visual {
+  display: inline-grid;
+  justify-items: center; /* en una columna, la frase crece desde el centro */
+}
+
+/* en dos columnas, alineada a la izquierda como el resto del texto */
+@media (min-width: 960px) {
+  .rotating-title-visual {
+    justify-items: start;
+  }
+}
+
+.rotating-title-visual > span {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+}
+
+.rotating-title-sizer {
+  visibility: hidden;
+  padding-right: 0.8ch; /* lugar para el cursor */
+}

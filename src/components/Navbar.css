@@ -1,0 +1,82 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  transition: background-color 0.3s, border-color 0.3s;
+}
+
+.navbar-content {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: var(--nav-height);
+}
+
+.navbar-brand {
+  color: var(--text);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.navbar-menu-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto; /* empuja los botones a la derecha */
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+
+/* Celular primero: los enlaces son un menú que se despliega */
+.navbar-links {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  list-style: none;
+  padding: 0.5rem 20px 1rem;
+  max-height: calc(100vh - var(--nav-height));
+  overflow-y: auto;
+  background: var(--surface-raised);
+  border-bottom: 1px solid var(--border);
+}
+
+.navbar-links.is-open {
+  display: block;
+}
+
+.navbar-links a {
+  display: block;
+  padding: 0.6rem 0;
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* Pantallas grandes: enlaces en línea y sin botón de menú */
+@media (min-width: 860px) {
+  .navbar-menu-button {
+    display: none;
+  }
+
+  .navbar-links {
+    display: flex;
+    position: static;
+    gap: 1.25rem;
+    margin-left: auto;
+    padding: 0;
+    max-height: none;
+    overflow: visible;
+    background: none;
+    border: 0;
+  }
+}

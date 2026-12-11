@@ -1,0 +1,37 @@
+.education-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.education-card {
+  padding: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.education-card h3 {
+  font-size: 1.15rem;
+}
+
+.education-period {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--blue);
+  margin-bottom: 0.5rem;
+}
+
+.education-institution,
+.education-detail,
+.education-courses {
+  color: var(--text-muted);
+}
+
+.education-detail {
+  margin-top: 0.5rem;
+}
+
+.education-courses {
+  margin-top: 0.5rem;
+  padding-left: 1.25rem;
+}

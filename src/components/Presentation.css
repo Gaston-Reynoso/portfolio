@@ -1,0 +1,58 @@
+/* Celular primero: texto arriba y video abajo */
+.presentation {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  text-align: center;
+}
+
+.presentation .section-title {
+  margin-bottom: 1rem;
+}
+
+.presentation-caption {
+  color: var(--text-muted);
+}
+
+/* Formato vertical (9:16) porque el video es un Short */
+.video-wrapper {
+  width: 100%;
+  max-width: 340px;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.video-wrapper:focus-within {
+  outline: 3px solid var(--sun);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 7px var(--focus-halo);
+}
+
+.video-wrapper iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Pantallas grandes: texto a un lado y video al otro */
+@media (min-width: 768px) {
+  .presentation {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 3rem;
+    text-align: left;
+  }
+
+  .presentation-text {
+    flex: 1;
+  }
+
+  .video-wrapper {
+    flex: 0 0 340px;
+  }
+}

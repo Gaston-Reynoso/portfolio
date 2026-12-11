@@ -1,0 +1,75 @@
+.code-card {
+  width: min(100%, 22.5rem);
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+  animation: code-float 6s ease-in-out infinite;
+}
+
+.code-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+}
+
+.code-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.code-dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  opacity: 0.5;
+}
+
+.code-body {
+  padding: 0.75rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem; /* 14 px */
+  line-height: 1.65;
+  white-space: pre-wrap;
+}
+
+.code-body code {
+  font-family: inherit;
+}
+
+.code-line {
+  display: block;
+}
+
+/* sangría; si una línea no entra, sigue más adentro en vez de desbordar */
+.code-line.is-property {
+  padding-left: 4ch;
+  text-indent: -2ch;
+}
+
+.code-keyword {
+  color: var(--code-keyword);
+  font-weight: 500;
+}
+
+.code-string {
+  color: var(--blue);
+}
+
+.code-punct {
+  color: var(--text-muted);
+}
+
+/* flota unos 6 px */
+@keyframes code-float {
+  50% {
+    transform: translateY(-6px);
+  }
+}
