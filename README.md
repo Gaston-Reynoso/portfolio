@@ -2,7 +2,7 @@
 
 Mi portfolio personal: una sola página con mi presentación en video, proyectos, stack, formación y contacto. Tiene modo claro y oscuro y está pensada primero para celular.
 
-Demo: (próximamente)
+Demo: https://portfolio-ten-neon-54.vercel.app
 
 ## Tecnologías
 
