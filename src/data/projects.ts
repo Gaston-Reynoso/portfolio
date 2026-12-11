@@ -34,5 +34,6 @@ export const projects: Project[] = [
       "App frontend para crear y gestionar recetas personalizadas, con persistencia local en el navegador.",
     stack: ["React", "CSS3", "Vite", "LocalStorage"],
     github: "https://github.com/Gaston-Reynoso/Cocinando-Tu-Receta",
+    demo: "https://cocinando-tu-receta-three.vercel.app/",
   },
 ]

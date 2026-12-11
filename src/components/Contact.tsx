@@ -2,7 +2,7 @@ import "./Contact.css"
 
 const EMAIL = "gastonn.reynoso@gmail.com"
 const LINKEDIN =
-  "https://www.linkedin.com/in/gast%C3%B3n-jer%C3%A9m%C3%ADas-reynoso-3722a32a2"
+  "https://www.linkedin.com/in/gast%C3%B3n-jerem%C3%ADas-reynoso-3722a32a2"
 const GITHUB = "https://github.com/Gaston-Reynoso"
 
 function Contact() {
