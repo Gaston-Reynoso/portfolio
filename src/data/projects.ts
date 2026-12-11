@@ -10,7 +10,7 @@ export const projects: Project[] = [
   {
     name: "Ingarq",
     description:
-      "Plataforma web full stack para la gestión de proyectos de ingeniería y arquitectura.",
+      "Sitio web full stack de un estudio de ingeniería y arquitectura, en producción, con formulario de contacto conectado a su propio backend.",
     stack: ["React", "Node.js", "MongoDB", "JavaScript"],
     github: "https://github.com/Gaston-Reynoso/ingarq",
     demo: "https://ingarq.com.ar/",
