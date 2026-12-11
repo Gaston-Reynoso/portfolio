@@ -13,6 +13,7 @@ export const projects: Project[] = [
       "Plataforma web full stack para la gestión de proyectos de ingeniería y arquitectura.",
     stack: ["React", "Node.js", "MongoDB", "JavaScript"],
     github: "https://github.com/Gaston-Reynoso/ingarq",
+    demo: "https://ingarq.com.ar/",
   },
   {
     name: "App Final UTN",
