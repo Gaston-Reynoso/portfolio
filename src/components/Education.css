@@ -15,8 +15,9 @@
 }
 
 .education-period {
+  font-variant-numeric: tabular-nums;
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.8125rem; /* 13 px */
   color: var(--blue);
   margin-bottom: 0.5rem;
 }

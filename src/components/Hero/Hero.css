@@ -42,13 +42,15 @@
 }
 
 .hero h1 {
+  font-weight: 800;
   font-size: clamp(2.4rem, 5.5vw, 3.5rem);
   line-height: 1.1;
   margin: 0.25rem 0 0.5rem;
 }
 
-/* subrayado amarillo: solo decoración */
+/* "Reynoso" en naranja, con el subrayado amarillo de decoración */
 .hero-highlight {
+  color: var(--accent);
   background: linear-gradient(var(--sun), var(--sun)) left bottom / 100% 0.12em no-repeat;
 }
 

@@ -14,7 +14,7 @@
   gap: 0.75rem;
   padding: 0.6rem 1rem;
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.8125rem; /* 13 px */
   color: var(--text-muted);
   border-bottom: 1px solid var(--border);
 }
