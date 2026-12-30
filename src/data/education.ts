@@ -14,7 +14,7 @@ export const studies: Study[] = [
     institution: "Universidad Tecnológica Nacional (UTN)",
     period: { es: "marzo 2025 – marzo 2027", en: "March 2025 – March 2027" },
     status: { es: "2.° año, en curso", en: "2nd year, in progress" },
-    detail: { es: "Organización Empresarial: Scrum y Kanban usando Jira.", en: "Business Organization: Scrum and Kanban using Jira." },
+    
   },
   {
     title: { es: "Diplomatura en Programación Web Full Stack", en: "Full Stack Web Programming Diploma" },
