@@ -16,7 +16,7 @@ export const stack: StackGroup[] = [
   },
   {
     title: { es: "Herramientas", en: "Tools" },
-    items: ["Git", "GitHub", "Docker", "Power BI", "VS Code", "NetBeans"],
+    items: ["Git", "GitHub", "Docker", "Jira", "Power BI", "VS Code", "NetBeans"],
   },
   {
     title: { es: "Frontend base", en: "Frontend basics" },
