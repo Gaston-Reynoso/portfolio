@@ -1,3 +1,4 @@
+import { useLanguage } from "../i18n/language"
 import { useEffect, useState } from "react"
 import "./ThemeToggle.css"
 
@@ -7,7 +8,19 @@ type Theme = "dark" | "light"
 const getInitialTheme = (): Theme =>
   document.documentElement.dataset.theme === "light" ? "light" : "dark"
 
+const labels = {
+  es: {
+    dark: "Tema oscuro activado. Cambiar a modo claro",
+    light: "Tema claro activado. Cambiar a modo oscuro",
+  },
+  en: {
+    dark: "Dark theme on. Switch to light mode",
+    light: "Light theme on. Switch to dark mode",
+  },
+}
+
 function ThemeToggle() {
+  const { lang } = useLanguage()
   const [theme, setTheme] = useState<Theme>(getInitialTheme)
   const isDark = theme === "dark"
 
@@ -20,9 +33,7 @@ function ThemeToggle() {
     }
   }, [theme])
 
-  const label = isDark
-    ? "Tema oscuro activado. Cambiar a modo claro"
-    : "Tema claro activado. Cambiar a modo oscuro"
+  const label = labels[lang][theme]
 
   return (
     <button

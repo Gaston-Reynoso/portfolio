@@ -1,23 +1,25 @@
+import type { Text } from "../i18n/language"
+
 export interface StackGroup {
-  title: string
+  title: Text
   items: string[]
 }
 
 export const stack: StackGroup[] = [
   {
-    title: "Desarrollo",
-    items: ["React", "JavaScript", "TypeScript", "Node.js", "Express", "Python", "Java", "POO", "UML"],
+    title: { es: "Desarrollo", en: "Development" },
+    items: ["React", "JavaScript", "TypeScript", "Node.js", "Express", "Python", "Java", "C#", "POO", "UML"],
   },
   {
-    title: "Bases de datos",
-    items: ["SQL Server", "MongoDB"],
+    title: { es: "Bases de datos", en: "Databases" },
+    items: ["SQL Server", "MongoDB", "MySQL"],
   },
   {
-    title: "Herramientas",
-    items: ["Git", "GitHub", "Docker", "Power BI", "VS Code"],
+    title: { es: "Herramientas", en: "Tools" },
+    items: ["Git", "GitHub", "Docker", "Power BI", "VS Code", "NetBeans"],
   },
   {
-    title: "Frontend base",
+    title: { es: "Frontend base", en: "Frontend basics" },
     items: ["HTML5", "CSS3", "Vite"],
   },
 ]

@@ -1,6 +1,6 @@
 # Portfolio de Gastón Reynoso
 
-Mi portfolio personal: una sola página con mi presentación en video, proyectos, stack, formación y contacto. Tiene modo claro y oscuro y está pensada primero para celular.
+Mi portfolio personal: una sola página con mi presentación en video, proyectos, stack, formación y contacto. Está en español e inglés, tiene modo claro y oscuro y está pensada primero para celular.
 
 Demo: https://gaston-reynoso.vercel.app
 
@@ -30,6 +30,7 @@ src/
 ├── components/  secciones de la página, con su CSS
 ├── data/        proyectos, stack, formación y perfil
 ├── hooks/       hooks propios
+├── i18n/        idioma (español e inglés)
 ├── App.tsx
 ├── index.css    variables de color y estilos globales
 └── main.tsx

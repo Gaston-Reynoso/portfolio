@@ -1,34 +1,36 @@
+import type { Text } from "../i18n/language"
+
 export interface Study {
-  title: string
+  title: Text
   institution: string
-  period: string
-  status?: string // por ejemplo: año en curso
-  detail?: string
+  period: Text
+  status?: Text // por ejemplo: año en curso
+  detail?: Text
 }
 
 export const studies: Study[] = [
   {
-    title: "Tecnicatura Universitaria en Programación",
+    title: { es: "Tecnicatura Universitaria en Programación", en: "University Technical Degree in Programming" },
     institution: "Universidad Tecnológica Nacional (UTN)",
-    period: "marzo 2025 – marzo 2027",
-    status: "2.° año, en curso",
-    detail: "Organización Empresarial: Scrum y Kanban usando Jira.",
+    period: { es: "marzo 2025 – marzo 2027", en: "March 2025 – March 2027" },
+    status: { es: "2.° año, en curso", en: "2nd year, in progress" },
+    detail: { es: "Organización Empresarial: Scrum y Kanban usando Jira.", en: "Business Organization: Scrum and Kanban using Jira." },
   },
   {
-    title: "Diplomatura en Programación Web Full Stack",
+    title: { es: "Diplomatura en Programación Web Full Stack", en: "Full Stack Web Programming Diploma" },
     institution: "Centro de e-Learning UTN FRBA",
-    period: "julio 2024 – julio 2025",
+    period: { es: "julio 2024 – julio 2025", en: "July 2024 – July 2025" },
   },
   {
-    title: "Fundamentos de la Programación",
+    title: { es: "Fundamentos de la Programación", en: "Programming Fundamentals" },
     institution: "Espacio Instrumenta",
-    period: "septiembre – diciembre 2023",
+    period: { es: "septiembre – diciembre 2023", en: "September – December 2023" },
   },
 ]
 
-export const courses: string[] = [
-  "Programación Web Front-End (UTN)",
-  "Backend con Node.js (UTN)",
-  "Power BI Inicial (UTN, 90 hs.)",
-  "Excel Intermedio (UTN, 45 hs.)",
+export const courses: Text[] = [
+  { es: "Programación Web Front-End (UTN)", en: "Front-End Web Programming (UTN)" },
+  { es: "Backend con Node.js (UTN)", en: "Backend with Node.js (UTN)" },
+  { es: "Power BI Inicial (UTN, 90 hs.)", en: "Introductory Power BI (UTN, 90 hours)" },
+  { es: "Excel Intermedio (UTN, 45 hs.)", en: "Intermediate Excel (UTN, 45 hours)" },
 ]

@@ -1,0 +1,7 @@
+/* misma forma que el botón de tema, con texto en vez de ícono */
+.language-toggle {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem; /* 13 px */
+  font-weight: 500;
+}

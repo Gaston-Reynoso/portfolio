@@ -1,9 +1,20 @@
+import { useLanguage } from "../i18n/language"
 import { useEffect, useRef, useState } from "react"
 import "./Loader.css"
 
 const SEEN_KEY = "loader-visto"
-const LINES = ["> npm run dev", "✔ Cargando proyectos...", "> Hola, soy Gastón"]
-const TOTAL_CHARS = LINES.join("").length
+const texts = {
+  es: {
+    lines: ["> npm run dev", "✔ Cargando proyectos...", "> Hola, soy Gastón"],
+    status: "Cargando portfolio de Gastón Reynoso",
+    skip: "Saltar",
+  },
+  en: {
+    lines: ["> npm run dev", "✔ Loading projects...", "> Hi, I'm Gastón"],
+    status: "Loading Gastón Reynoso's portfolio",
+    skip: "Skip",
+  },
+}
 
 // Tiempos en milisegundos. Los retrasos de Loader.css acompañan a estos valores.
 const FONTS_LIMIT = 400 // cuánto se espera, como mucho, a las fuentes
@@ -26,7 +37,7 @@ function getInitialPhase(): Phase {
 }
 
 // Devuelve cuántos caracteres van escritos
-function useTyping(isActive: boolean) {
+function useTyping(totalChars: number, isActive: boolean) {
   const [count, setCount] = useState(0)
 
   useEffect(() => {
@@ -35,20 +46,22 @@ function useTyping(isActive: boolean) {
     // se calcula por tiempo transcurrido: si el navegador se atrasa, no se alarga
     const timer = window.setInterval(() => {
       const progress = Math.min((Date.now() - start) / TYPING_TIME, 1)
-      setCount(Math.round(progress * TOTAL_CHARS))
+      setCount(Math.round(progress * totalChars))
       if (progress === 1) window.clearInterval(timer)
     }, 25)
     return () => window.clearInterval(timer)
-  }, [isActive])
+  }, [totalChars, isActive])
 
   return count
 }
 
 // onFinish avisa que la página ya quedó a la vista (o que no hubo loader)
 function Loader({ onFinish }: { onFinish: () => void }) {
+  const { lang } = useLanguage()
+  const t = texts[lang]
   const [phase, setPhase] = useState<Phase>(getInitialPhase)
   const skipRef = useRef<HTMLButtonElement>(null)
-  const typed = useTyping(phase === "running")
+  const typed = useTyping(t.lines.join("").length, phase === "running")
 
   const isOpen = phase === "waiting" || phase === "running"
   const close = () => setPhase((current) => (current === "done" ? current : "closing"))
@@ -111,8 +124,8 @@ function Loader({ onFinish }: { onFinish: () => void }) {
   if (phase === "done") return null
 
   // reparte los caracteres escritos entre las tres líneas
-  const visibleLines = LINES.map((line, index) => {
-    const before = LINES.slice(0, index).join("").length
+  const visibleLines = t.lines.map((line, index) => {
+    const before = t.lines.slice(0, index).join("").length
     return line.slice(0, Math.max(typed - before, 0))
   })
   const cursorLine = Math.max(visibleLines.findLastIndex((line) => line !== ""), 0)
@@ -121,14 +134,14 @@ function Loader({ onFinish }: { onFinish: () => void }) {
     <div className={`loader is-${phase}`} onClick={close}>
       {/* lo que escucha un lector de pantalla */}
       <div role="status" aria-live="polite" className="sr-only">
-        Cargando portfolio de Gastón Reynoso
+        {t.status}
       </div>
 
       {/* la animación es solo visual */}
       <div className="loader-stage" aria-hidden="true">
         <div className="loader-terminal">
           {visibleLines.map((line, index) => (
-            <p key={LINES[index]}>
+            <p key={t.lines[index]}>
               {line}
               {index === cursorLine && <span className="loader-cursor" />}
             </p>
@@ -144,7 +157,7 @@ function Loader({ onFinish }: { onFinish: () => void }) {
       </div>
 
       <button type="button" ref={skipRef} className="loader-skip">
-        Saltar
+        {t.skip}
       </button>
     </div>
   )

@@ -1,17 +1,26 @@
+import { useLanguage } from "../i18n/language"
 import { useEffect, useRef, useState } from "react"
+import LanguageToggle from "./LanguageToggle"
 import ThemeToggle from "./ThemeToggle"
 import "./Navbar.css"
 
 const links = [
-  { href: "#presentacion", label: "Presentación" },
-  { href: "#proyectos", label: "Proyectos" },
-  { href: "#sobre-mi", label: "Sobre mí" },
-  { href: "#stack", label: "Stack" },
-  { href: "#formacion", label: "Formación" },
-  { href: "#contacto", label: "Contacto" },
+  { href: "#presentacion", label: { es: "Presentación", en: "Intro" } },
+  { href: "#proyectos", label: { es: "Proyectos", en: "Projects" } },
+  { href: "#sobre-mi", label: { es: "Sobre mí", en: "About me" } },
+  { href: "#stack", label: { es: "Stack", en: "Stack" } },
+  { href: "#formacion", label: { es: "Formación", en: "Education" } },
+  { href: "#contacto", label: { es: "Contacto", en: "Contact" } },
 ]
 
+const texts = {
+  es: { nav: "Principal", open: "Abrir menú", close: "Cerrar menú" },
+  en: { nav: "Main", open: "Open menu", close: "Close menu" },
+}
+
 function Navbar() {
+  const { lang } = useLanguage()
+  const t = texts[lang]
   const [isOpen, setIsOpen] = useState(false)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
 
@@ -29,7 +38,7 @@ function Navbar() {
 
   return (
     <header className="navbar">
-      <nav className="container navbar-content" aria-label="Principal">
+      <nav className="container navbar-content" aria-label={t.nav}>
         <a href="#inicio" className="navbar-brand" onClick={() => setIsOpen(false)}>
           Gastón Reynoso
         </a>
@@ -41,7 +50,7 @@ function Navbar() {
           onClick={() => setIsOpen(!isOpen)}
           aria-expanded={isOpen}
           aria-controls="navbar-links"
-          aria-label={isOpen ? "Cerrar menú" : "Abrir menú"}
+          aria-label={isOpen ? t.close : t.open}
         >
           <svg
             viewBox="0 0 24 24"
@@ -61,12 +70,13 @@ function Navbar() {
           {links.map((link) => (
             <li key={link.href}>
               <a href={link.href} onClick={() => setIsOpen(false)}>
-                {link.label}
+                {link.label[lang]}
               </a>
             </li>
           ))}
         </ul>
 
+        <LanguageToggle />
         <ThemeToggle />
       </nav>
     </header>

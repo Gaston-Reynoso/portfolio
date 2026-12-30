@@ -1,3 +1,4 @@
+import { useLanguage } from "../i18n/language"
 import { profile } from "../data/profile"
 import "./CodeCard.css"
 
@@ -7,6 +8,8 @@ const Str = ({ children }: { children: string }) => <span className="code-string
 const Word = ({ children }: { children: string }) => <span className="code-keyword">{children}</span>
 
 function CodeCard() {
+  const { lang } = useLanguage()
+
   return (
     <figure className="code-card">
       <figcaption className="code-header">
@@ -22,7 +25,7 @@ function CodeCard() {
           <span className="code-line">
             <Word>const</Word> gaston <Punct>=</Punct> <Word>{"{"}</Word>
           </span>
-          {profile.map(({ key, value }) => (
+          {profile[lang].map(({ key, value }) => (
             <span className="code-line is-property" key={key}>
               {key}
               <Punct>:</Punct>{" "}
