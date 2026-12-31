@@ -37,4 +37,8 @@ export const courses: Text[] = [
     es: "Inmersión Inteligencia Artificial en la Práctica (Daxus Latam, 8 hs.)",
     en: "Practical Artificial Intelligence Immersion (Daxus Latam, 8 hours)",
   },
+  {
+    es: "Inmersión especializada en Claude (Daxus Latam, 8 hs.)",
+    en: "Claude-focused Immersion (Daxus Latam, 8 hours)",
+  },
 ]
