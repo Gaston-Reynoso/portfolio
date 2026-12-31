@@ -33,4 +33,8 @@ export const courses: Text[] = [
   { es: "Backend con Node.js (UTN)", en: "Backend with Node.js (UTN)" },
   { es: "Power BI Inicial (UTN, 90 hs.)", en: "Introductory Power BI (UTN, 90 hours)" },
   { es: "Excel Intermedio (UTN, 45 hs.)", en: "Intermediate Excel (UTN, 45 hours)" },
+  {
+    es: "Inmersión Inteligencia Artificial en la Práctica (Daxus Latam, 8 hs.)",
+    en: "Practical Artificial Intelligence Immersion (Daxus Latam, 8 hours)",
+  },
 ]
